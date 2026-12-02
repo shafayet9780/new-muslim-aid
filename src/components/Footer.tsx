@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import {
   PhoneIcon,
@@ -21,7 +22,14 @@ const FacebookIcon = ({ className = "w-5 h-5" }: { className?: string }) => (
 );
 
 
+/** ড্যাশবোর্ডে (sidebar layout) ফুটার দেখানো হয় না */
 export default function Footer() {
+  const pathname = usePathname();
+  if (/\/dashboard(\/|$)/.test(pathname)) return null;
+  return <FooterInner />;
+}
+
+function FooterInner() {
   const locale = useLocale();
   const t = useTranslations('footer');
 
@@ -34,7 +42,7 @@ export default function Footer() {
 
   const supportLinks = [
     { name: t('projects'), href: `/${locale}/under-development` },
-    { name: t('volunteer'), href: 'https://docs.google.com/forms/u/0/d/1SuoAiAINk5s2KauBBPRRyye7sezcKmxh3Jm14ahiDjA/edit?fromCopy=true&ct=2' },
+    { name: t('volunteer'), href: `/${locale}/volunteer` },
     { name: t('about'), href: `/${locale}/about` },
     { name: t('contact'), href: `/${locale}/contact` },
   ];

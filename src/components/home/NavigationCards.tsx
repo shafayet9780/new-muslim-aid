@@ -108,7 +108,7 @@ export default function NavigationCards() {
       id: 'volunteer',
       title: t('cards.volunteer.title'),
       description: t('cards.volunteer.description'),
-      href: `/${locale}/under-development`,
+      href: `/${locale}/volunteer`,
       icon: HandRaisedIcon,
       gradient: 'from-green-500 to-pink-500',
       bgGradient: 'from-green-50 to-pink-50',
@@ -142,7 +142,7 @@ export default function NavigationCards() {
       id: 'renameCertificate',
       title: t('cards.renameCertificate.title'),
       description: t('cards.renameCertificate.description'),
-      href: `/${locale}/under-development`,
+      href: `/${locale}/form/birthCertificateReform`,
       icon: PencilSquareIcon,
       gradient: 'from-green-500 to-emerald-500',
       bgGradient: 'from-green-50 to-emerald-50',
@@ -186,7 +186,7 @@ export default function NavigationCards() {
       id: 'bibaho',
       title: t('cards.bibaho.title'),
       description: t('cards.bibaho.description'),
-      href: `/${locale}/under-development`,
+      href: `/${locale}/form/nikah-aid`,
       icon: HeartIcon,
       gradient: 'from-emerald-500 to-green-500',
       bgGradient: 'from-emerald-50 to-green-50',
@@ -225,7 +225,7 @@ export default function NavigationCards() {
             </span>
           </div>
 
-          <h2 className="text-2xl lg:text-4xl font-black text-gray-900 mb-6 leading-tight">
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-black text-gray-900 mb-6 leading-tight">
             {t('navigationTitle')}
           </h2>
 
@@ -295,7 +295,7 @@ export default function NavigationCards() {
         {/* Call to Action - Fixed Colors */}
         <div className="text-center mt-20">
           <div className="bg-green-50 rounded-3xl p-12 border border-green-200">
-            <h3 className="text-3xl font-bold text-gray-900 mb-4">
+            <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4">
               {locale === 'bn' ? 'আরও কোনো প্রশ্ন আছে?' : 'Have More Questions?'}
             </h3>
             <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">

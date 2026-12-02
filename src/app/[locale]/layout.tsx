@@ -7,6 +7,7 @@ import { auth } from '@/auth';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloatingButtons from '@/components/FloatingButtons';
+import { FeedbackProvider } from '@/components/ui/Feedback';
 
 const locales = ['bn'];
 
@@ -76,35 +77,38 @@ export default async function LocaleLayout({
     console.warn('[auth] Session error (ignoring):', error);
   }
 
+  // suppressHydrationWarning: ব্রাউজার এক্সটেনশন (যেমন porda) <html> এ class যোগ করে — শুধু এই ট্যাগের attribute এর জন্য
   return (
-    <html lang={locale} dir="ltr" className={locale === 'bn' ? 'font-bengali' : 'font-english'}>
+    <html lang={locale} dir="ltr" className={locale === 'bn' ? 'font-bengali' : 'font-english'} suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#1B4332" />
         <link rel="icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="apple-touch-icon" href="/icon-192.png" />
         <link rel="manifest" href="/manifest.json" />
       </head>
       <body className="min-h-screen bg-gray-50">
         <NextIntlClientProvider messages={messages}>
           <SessionProvider session={session}>
-            <div className="min-h-screen flex flex-col">
-              {/* Main Header */}
-              <Header />
+            <FeedbackProvider>
+              <div className="min-h-screen flex flex-col">
+                {/* Main Header */}
+                <Header />
 
-              {/* Main Content */}
-              <main className="flex-1">
-                {children}
-              </main>
+                {/* Main Content */}
+                <main className="flex-1">
+                  {children}
+                </main>
 
-              {/* Footer */}
-              <Footer />
+                {/* Footer */}
+                <Footer />
 
-              {/* Floating WhatsApp & Messenger */}
-              <FloatingButtons />
-            </div>
+                {/* Floating WhatsApp & Messenger */}
+                <FloatingButtons />
+              </div>
+            </FeedbackProvider>
           </SessionProvider>
         </NextIntlClientProvider>
       </body>
